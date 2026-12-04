@@ -1,5 +1,5 @@
+import * as React from 'react';
 import './App.css'
-import { useState } from 'react';
 
 const App = () => {
     const stories = [
@@ -21,7 +21,13 @@ const App = () => {
         },
     ];
 
-    const [searchTerm, setSearchTerm] = useState('React');
+    const [searchTerm, setSearchTerm] = React.useState(
+        localStorage.getItem('search') || 'React'
+    );
+
+    React.useEffect(() => {
+        localStorage.setItem('search', searchTerm);
+    }, [searchTerm]);
 
     const handleSearch = (event) => {
         setSearchTerm(event.target.value);
