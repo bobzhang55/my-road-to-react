@@ -1,8 +1,8 @@
-import * as React from 'react';
+import {useState} from 'react';
 
 
 export const useCounter = (initialValue = 0) => {
-    const [count, setCount] = React.useState(initialValue);
+    const [count, setCount] = useState(initialValue);
 
     const increment = () => {
         setCount(prev => prev + 1);

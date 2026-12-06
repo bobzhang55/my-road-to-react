@@ -1,5 +1,5 @@
 
-import {useCounter} from './counter';
+import { useCounter } from '../hook/counter';
 
 export function ComponentB() {
     const counter = useCounter(0);
