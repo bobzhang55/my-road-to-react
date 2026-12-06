@@ -2,12 +2,15 @@ import { useState } from 'react';
 
 export function TemperatureComp() {
 
-    const [temperature] = useState(
+    const [temperature, setTemperature] = useState(
         new Temperature()
     );
 
     const increase = () => {
-        temperature.increase();
+        setTemperature(prev => {
+            prev.increase();
+            return prev;
+        });
     };
 
     return (
@@ -18,7 +21,7 @@ export function TemperatureComp() {
 }
 
 class Temperature {
-    celsius = 10;
+    celsius = 1;
 
     get value() {
         return this.celsius;
