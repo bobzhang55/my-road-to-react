@@ -7,6 +7,7 @@ export function TemperatureComp() {
         <div>
             <h2>
                 {temperature.value} °{temperature.unit}
+                {/* temperature.celsius} °{temperature.unit} */}
             </h2>
 
             <button onClick={increment}>
