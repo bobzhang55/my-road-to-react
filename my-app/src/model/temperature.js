@@ -11,7 +11,7 @@ export class Temperature {
         return Math.round((this.celsius * 9) / 5 + 32);
     }
 
-    // Step by 1°C when in Celsius, or 5/9°C (which equals 1°F) when in Fahrenheit ==>not make sensee to me!
+    // Step by 1°C when in Celsius, or 5/9°C (which equals 1°F) when in Fahrenheit
     get #stepInCelsius() {
         return this.unit === 'C' ? 1 : 5/9;
     }
