@@ -6,18 +6,22 @@ export class Temperature {
 
     get value() {
         if (this.unit === 'C') {
-            return this.celsius;
+            return Math.round(this.celsius);
         }
         return Math.round((this.celsius * 9) / 5 + 32);
     }
 
-    // Return a NEW instance for every state change so React re-renders
+    // Step by 1°C when in Celsius, or 5/9°C (which equals 1°F) when in Fahrenheit ==>not make sensee to me!
+    get #stepInCelsius() {
+        return this.unit === 'C' ? 1 : 5/9;
+    }
+
     increase() {
-        return new Temperature(this.celsius + 1, this.unit);
+        return new Temperature(this.celsius + this.#stepInCelsius, this.unit);
     }
 
     decrease() {
-        return new Temperature(this.celsius - 1, this.unit);
+        return new Temperature(this.celsius - this.#stepInCelsius, this.unit);
     }
 
     reset() {
