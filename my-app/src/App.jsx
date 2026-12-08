@@ -3,6 +3,7 @@ import './App.css'
 import { ComponentA } from './comp/CounterA';
 import { ComponentB } from './comp/CounterB';
 import { TemperatureComp } from './comp/TemperatureComp';
+import { WellTrajectoryComponent } from './comp/WellTrajectoryComponent';
 
 const App = () => {
 
@@ -13,6 +14,7 @@ const App = () => {
             <ComponentB />
 
             <TemperatureComp />
+            <WellTrajectoryComponent />
         </div>
     );
 }
