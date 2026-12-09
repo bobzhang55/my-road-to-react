@@ -15,7 +15,7 @@ export function WellTrajectoryComponent() {
             </p>
 
             <p>
-                TVD: {trajectory.tvd.toFixed(2)}
+                TVD: {trajectory.trajectory.calculateWrongTVD().toFixed(2)}
             </p>
 
             <input

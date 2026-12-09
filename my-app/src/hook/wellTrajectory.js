@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 
-import { WellTrajectory } from '../model/wellTrajectory.js';
+import { WellTrajectory } from '../model/wellTrajectory';
 
 export function useWellTrajectory() {
 
@@ -24,7 +24,7 @@ export function useWellTrajectory() {
         [measuredDepth, inclination, azimuth]
     );
 
-    const tvd = trajectory.calculateTVD();
+    // const tvd = trajectory.calculateTVD();
 
     return {
         measuredDepth,
@@ -35,6 +35,7 @@ export function useWellTrajectory() {
         setInclination,
         setAzimuth,
 
-        tvd
+        // tvd,
+        trajectory
     };
 }

@@ -1,12 +1,10 @@
-
-import { useCounter } from '../hook/counter';
+import { useCounterStore } from "../store/counter";
 
 export function ComponentB() {
-    const counter = useCounter(0);
 
-    return (
-        <button onClick={counter.increment}>
-            B: {counter.count}
-        </button>
+    const count = useCounterStore(
+        state => state.count
     );
+
+    return <div>B: {count}</div>;
 }
