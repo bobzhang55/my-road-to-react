@@ -2,6 +2,7 @@ import { TrajectoryPanel } from './comp/TrajectoryPanel';
 import './App.css'
 import { ComponentA } from './comp/CounterA';
 import { ComponentB } from './comp/CounterB';
+import { ComponentC } from './comp/CounterC';
 import { TemperatureComp } from './comp/TemperatureComp';
 import { WellTrajectoryComponent_0 } from './comp/WellTrajectoryComponent_0';
 import { WellTrajectoryComponent } from './comp/WellTrajectoryComponent';
@@ -11,25 +12,28 @@ const App = () => {
     return (
         <div>
             <h2>Counters</h2>
-            <div class="container">
-                <div class="panel">
+            <div className="container">
+                <div className="panel">
                     <ComponentA />
                 </div>
-                <div class="panel">
-                    <ComponentB />
-                </div>
+                    <div className="panel">
+                        <ComponentB />
+                    </div>
+                     <div className="panel">
+                        <ComponentC />
+                    </div>
             </div> 
 
-            <div class="container">
-                <div class="panel"> <TemperatureComp /></div>
+            <div className="container">
+                <div className="panel"> <TemperatureComp /></div>
                 
-                <div class="panel">
+                <div className="panel">
                     <TrajectoryPanel />
                 </div>
-                <div class="panel">
+                <div className="panel">
                     <WellTrajectoryComponent_0 />
                 </div>
-                <div class="panel">
+                <div className="panel">
                     <WellTrajectoryComponent />
                 </div>
                
@@ -41,7 +45,7 @@ const App = () => {
 
 export default App;
 
-// <div class="container">
-//     <div class="panel"></div>
-//     <div class="panel"></div>
+// <div className="container">
+//     <div className="panel"></div>
+//     <div className="panel"></div>
 // </div>
