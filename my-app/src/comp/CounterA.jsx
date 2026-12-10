@@ -11,8 +11,8 @@ export function ComponentA() {
     );
 
     return (
-        <button onClick={increment}>
-            A: {count}
-        </button>
+        <div>
+            <button onClick={increment}>A: {count}</button>
+        </div>
     );
 }

@@ -1,0 +1,20 @@
+.container {
+    display: flex;
+    gap: 10px;
+    /* Adds spacing between the two panels */
+    /* min-height: 10vh; */
+    /* Optional: makes panels fill the full screen height */
+}
+
+.panel {
+    flex: 1;
+    /* Makes both panels take up an equal 50% width */
+    padding: 10px;
+}
+
+/* Optional: Stack panels vertically on mobile screens */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+}

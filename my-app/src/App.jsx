@@ -1,4 +1,4 @@
-
+import { TrajectoryPanel } from './comp/TrajectoryPanel';
 import './App.css'
 import { ComponentA } from './comp/CounterA';
 import { ComponentB } from './comp/CounterB';
@@ -11,14 +11,37 @@ const App = () => {
     return (
         <div>
             <h2>Counters</h2>
-            <ComponentA />
-            <ComponentB />
+            <div class="container">
+                <div class="panel">
+                    <ComponentA />
+                </div>
+                <div class="panel">
+                    <ComponentB />
+                </div>
+            </div> 
 
-            <TemperatureComp />
-            <WellTrajectoryComponent_0 />
-            <WellTrajectoryComponent />
+            <div class="container">
+                <div class="panel"> <TemperatureComp /></div>
+                
+                <div class="panel">
+                    <TrajectoryPanel />
+                </div>
+                <div class="panel">
+                    <WellTrajectoryComponent_0 />
+                </div>
+                <div class="panel">
+                    <WellTrajectoryComponent />
+                </div>
+               
+            </div>
+
         </div>
     );
 }
 
 export default App;
+
+// <div class="container">
+//     <div class="panel"></div>
+//     <div class="panel"></div>
+// </div>
