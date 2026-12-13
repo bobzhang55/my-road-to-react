@@ -1,4 +1,5 @@
 import { TrajectoryPanel } from './comp/TrajectoryPanel';
+import { ResponsiveBanner } from './comp/ResponsiveBanner';
 import './App.css'
 import { ComponentA } from './comp/CounterA';
 import { ComponentB } from './comp/CounterB';
@@ -6,6 +7,7 @@ import { ComponentC } from './comp/CounterC';
 import { TemperatureComp } from './comp/TemperatureComp';
 import { WellTrajectoryComponent_0 } from './comp/WellTrajectoryComponent_0';
 import { WellTrajectoryComponent } from './comp/WellTrajectoryComponent';
+import { CounterView } from './comp/CounterView';
 
 const App = () => {
 
@@ -16,17 +18,20 @@ const App = () => {
                 <div className="panel">
                     <ComponentA />
                 </div>
-                    <div className="panel">
-                        <ComponentB />
-                    </div>
-                     <div className="panel">
-                        <ComponentC />
-                    </div>
-            </div> 
-
+                <div className="panel">
+                    <ComponentB />
+                </div>
+                <div className="panel">
+                    <ComponentC />
+                </div>
+                <div className="panel">
+                    <ResponsiveBanner />
+                </div>
+            </div>
+            <hr></hr>
             <div className="container">
                 <div className="panel"> <TemperatureComp /></div>
-                
+
                 <div className="panel">
                     <TrajectoryPanel />
                 </div>
@@ -36,7 +41,10 @@ const App = () => {
                 <div className="panel">
                     <WellTrajectoryComponent />
                 </div>
-               
+                <div className="panel">
+                    <span>MVVM: <CounterView /></span>
+                </div>
+
             </div>
 
         </div>
