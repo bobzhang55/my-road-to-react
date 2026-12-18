@@ -50,9 +50,7 @@ export function calculateRatioFactor(
     );
 }
 
-export function calculateTrajectory(
-    input: SurveyStation[]
-): TrajectoryProfile {
+export function calculateTrajectory(input: SurveyStation[]): TrajectoryProfile {
 
     if (input.length === 0) {
         return {
@@ -63,59 +61,10 @@ export function calculateTrajectory(
         };
     }
 
-    const sorted = [...input].sort(
-        (a, b) => a.md - b.md
-    );
-
-    for (let i = 0; i < sorted.length; i++) {
-
-        const station = sorted[i];
-
-        if (
-            !Number.isFinite(station.md) ||
-            !Number.isFinite(station.inclination) ||
-            !Number.isFinite(station.azimuth)
-        ) {
-            throw new Error(
-                `Invalid survey values at station ${i + 1}`
-            );
-        }
-
-        if (station.md < 0) {
-            throw new Error('MD cannot be negative.');
-        }
-
-        if (
-            station.inclination < 0 ||
-            station.inclination > 180
-        ) {
-            throw new Error(
-                'Inclination must be between 0 and 180 degrees.'
-            );
-        }
-
-        if (
-            station.azimuth < 0 ||
-            station.azimuth >= 360
-        ) {
-            throw new Error(
-                'Azimuth must be between 0 and 360 degrees.'
-            );
-        }
-
-        if (
-            i > 0 &&
-            station.md <= sorted[i - 1].md
-        ) {
-            throw new Error(
-                'Measured depths must be unique and increasing.'
-            );
-        }
-    }
+    const sorted = errorCheck(input);
 
     let currentTVD = 0;
     let maximumDLS = 0;
-
     const results: TrajectoryResult[] = [];
 
     for (let i = 0; i < sorted.length; i++) {
@@ -125,11 +74,8 @@ export function calculateTrajectory(
         let dls = 0;
 
         if (i > 0) {
-
             const previous = sorted[i - 1];
-
-            const deltaMD =
-                current.md - previous.md;
+            const deltaMD = current.md - previous.md;
 
             const dogleg = calculateDogleg(
                 previous.inclination,
@@ -138,16 +84,9 @@ export function calculateTrajectory(
                 current.azimuth
             );
 
-            const ratioFactor =
-                calculateRatioFactor(dogleg);
-
-            const inc1 = toRadians(
-                previous.inclination
-            );
-
-            const inc2 = toRadians(
-                current.inclination
-            );
+            const ratioFactor = calculateRatioFactor(dogleg);
+            const inc1 = toRadians(previous.inclination);
+            const inc2 = toRadians(current.inclination);
 
             const deltaTVD =
                 (deltaMD / 2) *
@@ -155,15 +94,8 @@ export function calculateTrajectory(
                 ratioFactor;
 
             currentTVD += deltaTVD;
-
-            dls =
-                dogleg * RAD_TO_DEG /
-                deltaMD * 100;
-
-            maximumDLS = Math.max(
-                maximumDLS,
-                dls
-            );
+            dls = dogleg * RAD_TO_DEG / deltaMD * 100;
+            maximumDLS = Math.max(maximumDLS, dls);
         }
 
         results.push({
@@ -181,4 +113,36 @@ export function calculateTrajectory(
         totalTVD: last.tvd,
         maximumDLS
     };
+}
+
+function errorCheck(input: SurveyStation[]): SurveyStation[] {
+
+    const sorted = [...input].sort((a, b) => a.md - b.md);
+
+    for (let i = 0; i < sorted.length; i++) {
+
+        const station = sorted[i];
+        
+        if (
+            !Number.isFinite(station.md) ||
+            !Number.isFinite(station.inclination) ||
+            !Number.isFinite(station.azimuth)) {
+            throw new Error(`Invalid survey values at station ${i + 1}`);
+        }
+
+        if (station.md < 0) { throw new Error('MD cannot be negative.'); }
+
+        if (station.inclination < 0 || station.inclination > 180) {
+            throw new Error('Inclination must be between 0 and 180 degrees.');
+        }
+
+        if (station.azimuth < 0 || station.azimuth >= 360) {
+            throw new Error('Azimuth must be between 0 and 360 degrees.');
+        }
+
+        if (i > 0 && station.md <= sorted[i - 1].md) {
+            throw new Error('Measured depths must be unique and increasing.');
+        }
+    }
+    return sorted;
 }
